@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shift desk</title>
+<style>body{margin:4vw;background:#0a1421;color:#ebf3ff;font:16px/1.6 system-ui}b,h2,h3,output{color:#83e3ca}section,form{background:#142234;padding:1.4rem;border:1px solid #304455;border-radius:12px;overflow-wrap:anywhere}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:1rem;margin:1rem auto}input,select,button{padding:.7rem;font:inherit;max-width:100%;box-sizing:border-box;border-radius:6px;border:0}form{display:flex;align-items:end;flex-wrap:wrap;gap:1rem}label{display:grid;min-width:0}button{background:#83e3ca;cursor:pointer}p{border-bottom:1px solid #304455;padding-bottom:.6rem}small{display:block;color:#bccada}</style>
+<b>LOCAL / OPERATIONS</b><h1>Shift desk · {{overdue}} overdue</h1>
+<p>Join a person with role support, analyst or operations. Register equipment, then assign it using the person’s ID as detail. Open tickets against a person. Resolve by ticket number with a resolution.</p>
+<form method="post"><input type="hidden" name="token" value="{{session.token}}">
+<label>Action<select name="action">{% for a in ['join','move','leave','register','assign','return','urgent','normal','resolve'] %}<option>{{a}}</option>{% endfor %}</select></label>
+<label>Person, asset or ticket ID<input name="key" required maxlength="48"></label><label>Role, owner or notes<input name="detail" maxlength="180"></label><button>Record change</button></form>
+{% for msg in get_flashed_messages() %}<output>{{msg}}</output>{% endfor %}
+<main><section><h2>Tickets</h2>Urgent · 1 hour / Normal · 8 hours
+{% for t in tickets %}<p><b>#{{t.id}} · {{t.sla}}</b> {{t.person}} / {{t.issue}}<small>Due <time>{{t.due}}</time> · {{t.resolution or 'Awaiting resolution'}}</small></p>{% else %}<p>No tickets yet.</p>{% endfor %}</section>
+<section><h2>Directory</h2>{% for x in people %}<p>{{x.id}} · {{x.role or 'Inactive'}}</p>{% endfor %}<h2>Assets</h2>{% for x in assets %}<p>{{x.id}} → {{x.owner or 'Available'}}</p>{% endfor %}</section>
+<section><h2>Event totals</h2>{% for x in counts %}<b>{{x.action}} × {{x.total}} </b>{% endfor %}<h3>Latest 30 changes</h3>{% for x in events %}<p><small><time>{{x.at}}</time></small>{{x.action}} · {{x.subject}} / {{x.detail}}</p>{% endfor %}</section></main>
+<script>for(const el of document.querySelectorAll('time'))el.textContent=new Date(Number(el.textContent)*1000).toLocaleString()</script></html>
