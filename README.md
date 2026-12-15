@@ -1,5 +1,24 @@
 # Shift desk
 
+[Launch Shift Desk](https://vivekp088.github.io/apps/desk/) · [All applications](https://vivekp088.github.io/apps/)
+
+Connect staff, equipment and timed tickets in a single shift log.
+
+### Browser workflow
+
+Open the link above or download this repository and open `web/index.html` in a modern browser. No installation or account is required. Start with a blank workspace, import the CSV template with your own non-sensitive records, or open practice data to explore the workflow.
+
+Import fictional staff. Register devices before assignment. Urgent tickets allow one hour and normal tickets eight hours. Return devices and resolve tickets before offboarding. Role changes stay local.
+
+Use the table headers to sort, filter the results and export the current selection as CSV. Save a JSON workspace to preserve the full event history. Restoring a workspace replaces the current records after validation. A rejected import leaves the existing records unchanged.
+
+The browser workspace operates independently of the native tools below. Data stays in the local browser profile, without encryption or multi-user controls. File URL persistence varies by browser. Use a single tab and keep backups. The workspace accepts up to 10,000 operations.
+
+Run `node --test web/test.cjs` with Node 22 to verify the browser model and import rules.
+
+---
+
+
 A local Flask application that connects the ticket queue, device custody, role changes and an event log. All four use the same SQLite transaction so a rejected handoff leaves no partial changes. Designed for one operator using fictional data on localhost. Roles are simulated and do not change directory permissions.
 
 ## Run a shift
