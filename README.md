@@ -1,23 +1,17 @@
-# Shift desk
+# Shift Desk
 
-[Launch Shift Desk](https://vivekp088.github.io/apps/desk/) · [All applications](https://vivekp088.github.io/apps/)
+[Launch the shift log](https://vivekp088.github.io/apps/desk/)
 
-Connect staff, equipment and timed tickets in a single shift log.
+## From onboarding to incident ownership
 
-### Browser workflow
+1. Complete a fictional [IT onboarding](https://vivekp088.github.io/apps/onboarding/) ticket. Import its staff CSV here, or use Join to add a team member.
+2. In [Latency Watch](https://vivekp088.github.io/apps/monitor/), select Link outage. Advance to minute 2 and export a shift brief.
+3. Select the text file under Network brief. Open incidents suggest urgent priority. Other conditions suggest normal. Check the summary, enter a ticket ID and select an active assignee before submitting. Importing the brief alone creates no ticket.
+4. Inspect the Queue, resolve the ticket and review its history. Urgent tickets allow one hour and normal tickets eight hours.
 
-Open the link above or download this repository and open `web/index.html` in a modern browser. No installation or account is required. Start with a blank workspace, import the CSV template with your own non-sensitive records, or open practice data to explore the workflow.
+The browser keeps local history. Use fictional records, save a JSON workspace before clearing it and keep private information out of notes.
 
-Import fictional staff. Register devices before assignment. Urgent tickets allow one hour and normal tickets eight hours. Return devices and resolve tickets before offboarding. Role changes stay local.
-
-Use the table headers to sort, filter the results and export the current selection as CSV. Save a JSON workspace to preserve the full event history. Restoring a workspace replaces the current records after validation. A rejected import leaves the existing records unchanged.
-
-The browser workspace operates independently of the native tools below. Data stays in the local browser profile, without encryption or multi-user controls. File URL persistence varies by browser. Use a single tab and keep backups. The workspace accepts up to 10,000 operations.
-
-Run `node --test web/test.cjs` with Node 22 to verify the browser model and import rules.
-
----
-
+Open `web/index.html` to try the standalone browser tool. Run `node --test web/test.cjs` to exercise its data model.
 
 A local Flask application that connects the ticket queue, device custody, role changes and an event log. All four use the same SQLite transaction so a rejected handoff leaves no partial changes. Designed for one operator using fictional data on localhost. Roles are simulated and do not change directory permissions.
 
