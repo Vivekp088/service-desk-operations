@@ -4,3 +4,14 @@ __pycache__/
 .terraform/
 *.tfstate*
 *.tfvars
+
+# Local configuration and generated development files
+.env
+.env.*
+!.env.example
+.DS_Store
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+node_modules/
