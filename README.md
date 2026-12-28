@@ -1,5 +1,7 @@
 # Shift Desk
 
+[**Illustrated case study**](docs/case-study/README.md) · [Open demo](https://vivekp088.github.io/apps/desk/)
+
 [Launch the shift log](https://vivekp088.github.io/apps/desk/)
 
 ## From onboarding to incident ownership
