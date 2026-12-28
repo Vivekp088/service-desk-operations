@@ -1,5 +1,7 @@
 # Shift Desk
 
+[Departure with unresolved dependencies · regression guide](CONTRIBUTING.md) · [All 10 demos](https://github.com/Vivekp088/Vivekp088/blob/main/docs/case-studies.md)
+
 [**Illustrated case study**](docs/case-study/README.md) · [Open demo](https://vivekp088.github.io/apps/desk/)
 
 [Launch the shift log](https://vivekp088.github.io/apps/desk/)
